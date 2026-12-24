@@ -3,6 +3,7 @@ import { pageGraph } from "@/lib/seo/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import GLHero from "@/components/features/landing/GLHero";
 import GLFAQ from "@/components/features/landing/GLFAQ";
+import GymWorkflowExample from "@/components/features/landing/GymWorkflowExample";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { Footer } from "@/components/ui/footer-section";
 import { WhatsAppCTA } from "@/components/ui/whatsapp-cta";
@@ -42,6 +43,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <GymWorkflowExample />
 
       <section id="industries" className="scroll-mt-24 bg-slate-100 px-6 py-16">
         <div className="mx-auto max-w-6xl">
