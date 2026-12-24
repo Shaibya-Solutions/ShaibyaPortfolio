@@ -5,6 +5,7 @@ import { metadataFor } from "@/lib/seo/metadata";
 import { pageGraph } from "@/lib/seo/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import ServiceContent from "@/components/pages/services/ServiceContent";
+import { socialFaqs } from "@/components/pages/services/SocialMediaPage";
 import { getProjects } from "@/lib/supabase/portfolio";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
@@ -27,7 +28,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const projects = service.slug === "software-solutions" ? await getProjects() : undefined;
   return (
     <>
-      <JsonLd data={pageGraph(service.path, { service })} />
+      <JsonLd data={pageGraph(service.path, { service, faqs: service.slug === "digital-marketing" ? socialFaqs : undefined })} />
       <ServiceContent slug={service.slug} projects={projects} />
     </>
   );

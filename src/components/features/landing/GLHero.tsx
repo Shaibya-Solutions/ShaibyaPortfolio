@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { WhatsAppCTA } from "@/components/ui/whatsapp-cta";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import DecryptedText from "@/components/ui/DecryptedText";
 import dynamic from "next/dynamic";
 
 const CelestialSphere = dynamic(
@@ -15,12 +14,11 @@ const CelestialSphere = dynamic(
 
 export default function GLHero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [mounted, setMounted] = useState(false);
   const [canLoadSphere, setCanLoadSphere] = useState(false);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    setMounted(true);
+    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     // Defer heavy WebGL canvas slightly so FCP and Speed Index finalize on the initial frame
     if (typeof window !== "undefined") {
       if ("requestIdleCallback" in window) {
@@ -78,7 +76,7 @@ export default function GLHero() {
               className="mb-4 sm:mb-8"
             >
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
-                Digital Engineering Studio
+                Nagpur · Gyms · Real Estate · Startups
               </span>
             </motion.div>
 
@@ -88,33 +86,7 @@ export default function GLHero() {
                 className="text-[clamp(2.5rem,11vw,3.25rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white sm:text-[clamp(3.25rem,7.5vw,6.5rem)]"
                 style={{ fontFamily: "var(--font-syne)" }}
               >
-                {!mounted ? (
-                  <>
-                    We Engineer
-                    <br />
-                    <span className="text-[#38bdf8]">Digital Impact.</span>
-                  </>
-                ) : (
-                  <>
-                    <DecryptedText
-                      text="We Engineer"
-                      speed={40}
-                      maxIterations={12}
-                      animateOn="hover"
-                      className="text-white"
-                      encryptedClassName="encrypted-char"
-                    />
-                    <br />
-                    <DecryptedText
-                      text="Digital Impact."
-                      speed={40}
-                      maxIterations={12}
-                      animateOn="hover"
-                      className="text-[#38bdf8]"
-                      encryptedClassName="encrypted-char"
-                    />
-                  </>
-                )}
+                Social media + software <span className="text-[#38bdf8]">that brings enquiries.</span>
               </h1>
             </div>
 
@@ -125,9 +97,8 @@ export default function GLHero() {
               transition={{ duration: 0.35, delay: 0.08 }}
               className="mb-6 max-w-xl text-base leading-relaxed text-slate-300 sm:mb-10 sm:text-lg lg:text-xl"
             >
-              We build systems that eliminate manual work and drive measurable
-              business growth. From bespoke internal tools to high-converting
-              client portals, engineered for performance and scale.
+              Get found on Instagram, follow up with new leads, and give your team one place to manage the work.
+              We run social media and build websites, gym software and property CRMs.
             </motion.p>
 
             {/* CTAs */}
@@ -138,13 +109,13 @@ export default function GLHero() {
               className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4"
             >
               <WhatsAppCTA
-                text="Start a project"
+                text="Free 15-minute WhatsApp call"
                 message="Hi, I'd like to discuss a project with Shaibya Solutions."
                 className="!rounded-full !px-8 !py-4 !text-[15px] !font-semibold !bg-[#0369a1] !border-[#0369a1] hover:!bg-[#075985] hover:!shadow-[0_4px_20px_rgba(3,105,161,0.3)] !transition-all text-center justify-center"
               />
               <Link
                 href="/portfolio"
-                prefetch={true}
+                prefetch={false}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/40 transition-all duration-200 text-sm tracking-wide"
               >
                 <span>View Our Work</span>

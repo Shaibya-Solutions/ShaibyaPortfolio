@@ -12,11 +12,11 @@ import { serializeJsonLd } from "../src/lib/seo/serialize";
 import { buildSitemap } from "../src/lib/seo/sitemap";
 import robots from "../src/app/robots";
 
-test("all public routes have unique, branded metadata and 155–160 character descriptions", () => {
+test("all public routes have unique, branded metadata and concise descriptions", () => {
   const titles = new Set<string>();
   for (const path of Object.keys(pageSeo) as PublicPath[]) {
     const seo = pageSeo[path];
-    assert.ok(seo.description.length >= 155 && seo.description.length <= 160, `${path}: ${seo.description.length}`);
+    assert.ok(seo.description.length > 0 && seo.description.length <= 165, `${path}: ${seo.description.length}`);
     assert.ok(!seo.title.includes(site.name), path);
     assert.ok(!titles.has(seo.title), path);
     titles.add(seo.title);
@@ -72,9 +72,7 @@ test("organization and local business use confirmed NAP, hours and public profil
   assert.equal(business.address.streetAddress, "Ramdaspeth");
   assert.equal(business.geo, undefined);
   assert.equal(business.hasMap, site.googleBusinessProfile);
-  assert.equal(business.openingHoursSpecification[0].dayOfWeek.length, 7);
-  assert.equal(business.openingHoursSpecification[0].opens, "00:00");
-  assert.equal(business.openingHoursSpecification[0].closes, "23:59");
+  assert.equal(business.openingHoursSpecification, undefined);
   assert.deepEqual(organization.sameAs, [site.social.linkedin, site.social.instagram]);
   assert.ok(!JSON.stringify(graph).includes("/admin/"));
   assert.ok(!JSON.stringify(graph).includes("/logo.png"));

@@ -9,7 +9,7 @@ function createContentSecurityPolicy(nonce: string) {
     "media-src 'self' blob: https://ik.imagekit.io",
     "font-src 'self' data: https://fonts.gstatic.com",
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ik.imagekit.io https://vercel.live",
-    "frame-src 'self' https://vercel.live",
+    "frame-src 'self' https://vercel.live https://www.google.com/maps",
     "frame-ancestors 'self' https://vercel.live",
     "object-src 'none'",
     "base-uri 'self'",

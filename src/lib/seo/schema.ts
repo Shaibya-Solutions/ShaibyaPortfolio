@@ -39,7 +39,8 @@ interface ProfessionalServiceEntity {
   areaServed: PlaceEntity[];
   parentOrganization: EntityRef;
   hasMap: string;
-  openingHoursSpecification: { "@type": "OpeningHoursSpecification"; dayOfWeek: readonly string[]; opens: string; closes: string }[];
+  sameAs: string[];
+  openingHoursSpecification?: { "@type": "OpeningHoursSpecification"; dayOfWeek: readonly string[]; opens: string; closes: string }[];
   geo?: { "@type": "GeoCoordinates"; latitude: number; longitude: number };
 }
 interface WebsiteEntity { "@type": "WebSite"; "@id": string; url: string; name: string; publisher: EntityRef; inLanguage: string }
@@ -100,6 +101,7 @@ const areaServed: PlaceEntity[] = [
 export function businessGraph(): SchemaDocument {
   const address: PostalAddress = { "@type": "PostalAddress", ...site.address };
   const geo = verifiedBusinessDetails.geo;
+  const hours = verifiedBusinessDetails.openingHours;
   if (geo && (!Number.isFinite(geo.latitude) || !Number.isFinite(geo.longitude) || Math.abs(geo.latitude) > 90 || Math.abs(geo.longitude) > 180)) {
     throw new Error("The verified business pin must contain valid latitude and longitude.");
   }
@@ -131,7 +133,8 @@ export function businessGraph(): SchemaDocument {
         areaServed,
         parentOrganization: { "@id": entityIds.organization },
         hasMap: site.googleBusinessProfile,
-        openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: site.openingHours.days, opens: site.openingHours.opens, closes: site.openingHours.closes }],
+        sameAs: [site.social.instagram, site.social.linkedin],
+        ...(hours ? { openingHoursSpecification: [{ "@type": "OpeningHoursSpecification" as const, dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes }] } : {}),
         ...(geo ? { geo: { "@type": "GeoCoordinates" as const, latitude: geo.latitude, longitude: geo.longitude } } : {}),
       },
       { "@type": "WebSite", "@id": entityIds.website, url: absoluteUrl("/"), name: site.name, publisher: { "@id": entityIds.organization }, inLanguage: site.language },

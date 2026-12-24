@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, ChevronDown, ExternalLink } from "lucide-react";
 import Link from "next/link";
@@ -75,23 +75,6 @@ export interface IndustryPageData {
         heading: string;
         subheading: string;
     };
-}
-
-/* ─── Counter hook ───────────────────────────────────────────────── */
-function useCountUp(end: number, duration = 1600, trigger: boolean) {
-    const [count, setCount] = useState(0);
-    useEffect(() => {
-        if (!trigger) return;
-        let start = 0;
-        const inc = end / (duration / 16);
-        const timer = setInterval(() => {
-            start += inc;
-            if (start >= end) { setCount(end); clearInterval(timer); }
-            else setCount(Math.floor(start));
-        }, 16);
-        return () => clearInterval(timer);
-    }, [trigger, end, duration]);
-    return count;
 }
 
 /* ─── Progress bar ───────────────────────────────────────────────── */
@@ -500,17 +483,9 @@ function SolutionTimeline({ solutions, accent }: { solutions: IndustrySolution[]
 export default function IndustryPageTemplate({ data }: { data: IndustryPageData }) {
     const { accentColor: ac, accentBg: ab } = data;
     const heroRef = useRef<HTMLDivElement>(null);
-    const statsRef = useRef<HTMLDivElement>(null);
-    const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
     const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
     const heroImgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
     const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-    /* numeric counters — pull first two numeric stats */
-    const numericStats = data.heroStats.map(s => parseInt(s.value.replace(/[^0-9]/g, "")) || 0);
-    const c0 = useCountUp(numericStats[0] ?? 0, 1600, statsInView);
-    const c1 = useCountUp(numericStats[1] ?? 0, 1600, statsInView);
-    const counterValues = [c0, c1];
 
     return (
         <main className="bg-white text-[#111827] min-h-screen flex flex-col overflow-x-hidden">
@@ -592,26 +567,6 @@ export default function IndustryPageTemplate({ data }: { data: IndustryPageData 
             </section>
 
             {/* ══ HERO STATS STRIP ══════════════════════════════════════════ */}
-            <section ref={statsRef} className="py-12 border-y border-slate-200/60 bg-slate-50 relative z-10">
-                <div className="max-w-6xl mx-auto px-6 lg:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 justify-center">
-                    {data.heroStats.map((st, i) => {
-                        const isNumeric = /^\d/.test(st.value);
-                        const displayVal = isNumeric && i < 2
-                            ? st.value.replace(/\d+/, String(counterValues[i]))
-                            : st.value;
-                        return (
-                            <div key={st.label} className="text-center flex flex-col items-center justify-center">
-                                <div className="text-4xl md:text-5xl font-black mb-2 leading-none"
-                                    style={{ fontFamily: "var(--font-syne)", color: ac }}>
-                                    {displayVal}
-                                </div>
-                                <div className="text-xs md:text-sm text-[#475569] font-bold uppercase tracking-wider">{st.label}</div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </section>
-
             {/* ══ CONTEXT CHAPTER ══════════════════════════════════════════ */}
             <section className="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32
         grid lg:grid-cols-[280px_1fr] gap-16 border-b border-slate-200">
@@ -998,13 +953,13 @@ export default function IndustryPageTemplate({ data }: { data: IndustryPageData 
                     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }} transition={{ delay: 0.1 }}
                         className="flex flex-col gap-4 lg:items-start">
-                        <WhatsAppCTA message={data.ctaMessage} text="Book free 30-min audit" />
+                        <WhatsAppCTA message={data.ctaMessage} text="Book a free 15-minute call" />
                         <Link href="/portfolio/solutions"
                             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-white text-sm font-semibold hover:bg-white/[0.06] transition-all">
                             View all solutions <ArrowRight size={14} />
                         </Link>
                         <p className="text-xs text-[#475569] mt-2">
-                            No pitch deck. No commitment. Just an honest 30-minute audit.
+                            Tell us which workflow you want to improve first.
                         </p>
                     </motion.div>
                 </div>

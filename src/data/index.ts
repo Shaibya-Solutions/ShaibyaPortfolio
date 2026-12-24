@@ -109,7 +109,7 @@ export const nav = [
     dropdownItems: [
       { href: "/services/software-solutions", label: "Software Solutions", icon: FaLaptopCode },
       { href: "/services/3d-modelling-animations", label: "3D Modelling & Animations", icon: FaCube },
-      { href: "/services/digital-marketing", label: "Digital Marketing", icon: FaBullhorn },
+      { href: "/services/digital-marketing", label: "Social Media Management", icon: FaBullhorn },
       { href: "/services/cybersecurity", label: "Cybersecurity", icon: FaShieldAlt },
     ]
   },

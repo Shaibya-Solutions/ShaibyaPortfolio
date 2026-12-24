@@ -2,6 +2,7 @@ export type BusinessDay = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Fri
 
 interface VerifiedBusinessDetails {
   geo?: { latitude: number; longitude: number };
+  openingHours?: { days: readonly BusinessDay[]; opens: string; closes: string };
   github?: `https://github.com/${string}`;
   twitter?: `https://x.com/${string}` | `https://twitter.com/${string}`;
 }
@@ -24,11 +25,6 @@ export const site = {
     addressRegion: "Maharashtra",
     postalCode: "440012",
     addressCountry: "IN",
-  },
-  openingHours: {
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as readonly BusinessDay[],
-    opens: "00:00",
-    closes: "23:59",
   },
   googleBusinessProfile: "https://share.google/1MoPcjfD7EBA3eXP9",
   social: {

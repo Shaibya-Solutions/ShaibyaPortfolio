@@ -15,7 +15,7 @@ const stages = [
     title: "Discovery",
     time: "Week 1",
     heading: "Understand what matters.",
-    body: "In a free 30-minute WhatsApp call, we learn how your business works, where you’re getting stuck, and what a better outcome looks like.",
+    body: "In a free 15-minute WhatsApp call, we learn how your business works and where you’re getting stuck.",
     outcomes: ["A map of your current workflow", "High-impact improvements to tackle first", "A clear next step for your project"],
     accent: "#81d9ff",
     background: "#0a182a",

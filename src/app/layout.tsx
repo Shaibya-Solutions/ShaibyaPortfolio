@@ -6,6 +6,8 @@ import { LenisProvider } from "@/providers/lenis-provider";
 import { rootMetadata } from "@/lib/seo/metadata";
 import { businessGraph } from "@/lib/seo/schema";
 import JsonLd from "@/components/seo/JsonLd";
+import { FloatingContact } from "@/components/layout/floating-contact";
+import { EnquiryEvents } from "@/components/layout/enquiry-events";
 
 export const metadata: Metadata = rootMetadata;
 // The nonce in the site-wide CSP is generated per request. Every page that
@@ -35,6 +37,8 @@ export default function RootLayout({
             {children}
           </Suspense>
         </LenisProvider>
+        <FloatingContact />
+        <EnquiryEvents />
       </body>
     </html>
   );

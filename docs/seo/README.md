@@ -59,11 +59,10 @@ npm ci
 npm run typecheck
 npm run seo:check
 npm run build
-npm run seo:export-check
-npm run dev -- --hostname 0.0.0.0 --port 3000
+node node_modules/next/dist/bin/next start -p 3100
 ```
 
-Production uses the Next.js server runtime. The build prerenders the public pages, sitemap and robots in `.next/server/app`. The admin route renders on request.
+Run `npm run seo:export-check` in a second terminal while the production server is running. Set `SEO_TEST_ORIGIN` to use a different local origin. The checks read the HTTP responses because pages use request-time rendering for the CSP nonce.
 
 `npm run seo:image` regenerates the checked-in social PNG. It is not required on every build. No SEO API keys are required. Set `GOOGLE_SITE_VERIFICATION` to the Search Console HTML verification token if using that verification method; otherwise DNS verification needs no code.
 

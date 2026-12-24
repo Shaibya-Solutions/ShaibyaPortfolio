@@ -704,3 +704,6 @@ a.btn:active,
     display: block;
   }
 }
+body:has(#contact-form form:focus-within, #contact-form:hover) .floating-whatsapp {
+  visibility: hidden;
+}

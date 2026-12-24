@@ -9,6 +9,23 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    const aliases = {
+      fitness: 'fitness',
+      'gyms-fitness': 'fitness',
+      'real-estate': 'real-estate',
+      'real-estate-developers': 'real-estate',
+      healthcare: 'healthcare',
+      retail: 'retail',
+      hospitality: 'hospitality',
+      'fashion-tech': 'fashion-tech',
+    };
+    return Object.entries(aliases).map(([oldSlug, slug]) => ({
+      source: `/industries/${oldSlug}`,
+      destination: `/industry/${slug}`,
+      statusCode: 301,
+    }));
+  },
 }
 
 export default nextConfig

@@ -22,10 +22,6 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "all, index, follow"
-        },
-        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },

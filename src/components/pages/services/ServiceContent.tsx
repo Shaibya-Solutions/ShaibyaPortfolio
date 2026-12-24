@@ -3,7 +3,7 @@ import type { Project } from "@/data/projects";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { Footer } from "@/components/ui/footer-section";
 import SoftwareSolutionsClient from "@/components/pages/software-solutions/SoftwareSolutionsClient";
-import DigitalMarketingClient from "@/components/pages/digital-marketing/DigitalMarketingClient";
+import { SocialMediaPage } from "./SocialMediaPage";
 import { HeroSection } from "@/components/pages/3d-service/HeroSection";
 import { ServicesSection } from "@/components/pages/3d-service/ServicesSection";
 import { ProcessSliderSection } from "@/components/pages/3d-service/ProcessSliderSection";
@@ -18,7 +18,7 @@ import { CyberCTASection } from "@/components/pages/cybersecurity/CyberCTASectio
 export default function ServiceContent({ slug, projects }: { slug: ServiceSlug; projects?: Project[] }) {
   switch (slug) {
     case "software-solutions": return <SoftwareSolutionsClient projects={projects} />;
-    case "digital-marketing": return <DigitalMarketingClient />;
+    case "digital-marketing": return <SocialMediaPage />;
     case "3d-modelling-animations": return (
       <main className="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden font-sans selection:bg-pink-500/30">
         <SiteHeader /><HeroSection /><ServicesSection /><ProcessSliderSection /><PortfolioShowcase /><CTASection /><Footer />

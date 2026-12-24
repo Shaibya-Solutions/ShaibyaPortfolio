@@ -11,8 +11,8 @@ export interface SeoPageDefinition {
 
 export const pageSeo = {
   "/": {
-    "title": "Software Development Company in Nagpur",
-    "description": "Custom software development in Nagpur for businesses. Automate workflows, connect CRM and ERP systems, and discuss your next project with Shaibya Solutions.",
+    "title": "Custom Software & Social Media Management in Nagpur",
+    "description": "Shaibya Solutions builds gym management software, real estate CRM systems and websites, and runs social media for businesses in Nagpur.",
     "kind": "core",
     "changeFrequency": "monthly",
     "priority": 1,
@@ -107,8 +107,8 @@ export const pageSeo = {
     "modifiedAt": "2026-11-03"
   },
   "/services/digital-marketing": {
-    "title": "B2B Digital Marketing & Growth Services",
-    "description": "Grow your business with digital marketing from Shaibya Solutions in Nagpur. Explore SEO, content, paid campaigns, and conversion-focused customer journeys.",
+    "title": "Social Media Management in Nagpur",
+    "description": "Plan and publish reels, carousels and stories with Shaibya Solutions in Nagpur. Get an enquiry workflow and monthly reporting for gyms and property businesses.",
     "kind": "service",
     "changeFrequency": "monthly",
     "priority": 0.8,

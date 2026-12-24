@@ -20,7 +20,7 @@ const processTimelineData = [
     title: "Discovery",
     date: "Week 1",
     content:
-      "A 30-minute WhatsApp conversation to understand your business, pain points, and what success looks like for you. We identify quick wins and long-term goals.",
+      "A free 15-minute WhatsApp call to understand your business, current workflow and priorities.",
     category: "Planning",
     icon: MessageCircle,
     relatedIds: [2],

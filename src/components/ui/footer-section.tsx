@@ -47,8 +47,8 @@ const footerLinks: FooterSection[] = [
     links: [
       { title: '+91 74983 41146', href: 'tel:+917498341146', icon: PhoneIcon },
       { title: 'Email us', href: 'mailto:shaibyasolutions@gmail.com', icon: MailIcon },
-      { title: 'WhatsApp us', href: 'https://wa.me/917498341146', icon: MessageCircleIcon, external: true },
-      { title: 'Nagpur · Noida · Texas', href: '/contact#contact-form', icon: MapPinIcon },
+      { title: 'WhatsApp us', href: 'https://wa.me/917498341146?text=Hi%20Shaibya%20Solutions%2C%20I%20want%20to%20discuss%20social%20media%20%2F%20software%20for%20my%20business.', icon: MessageCircleIcon, external: true },
+      { title: 'Ramdaspeth, Nagpur 440012', href: '/contact#contact-form', icon: MapPinIcon },
     ],
   },
   {
