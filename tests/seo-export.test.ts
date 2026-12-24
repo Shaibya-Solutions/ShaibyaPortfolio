@@ -29,7 +29,9 @@ function attributes(tag: string): Record<string, string> {
 for (const path of Object.keys(pageSeo) as PublicPath[]) {
   test(`production HTML: ${path}`, async () => {
     const html = await htmlFor(path);
-    const meta = Object.fromEntries([...html.matchAll(/<meta\s[^>]+>/g)].map(([tag]) => {
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1];
+    assert.ok(head, "Expected metadata in the initial document head.");
+    const meta = Object.fromEntries([...head.matchAll(/<meta\s[^>]+>/g)].map(([tag]) => {
       const attrs = attributes(tag);
       return [attrs.name ?? attrs.property, attrs.content];
     }));

@@ -61,7 +61,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-slate-950 px-6 py-16 text-white lg:py-24">
+      <section className="bg-slate-950 px-6 py-16 text-white [&_h2]:text-white [&_h3]:text-white lg:py-24">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">How we work with you</h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">

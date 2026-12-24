@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Put titles and descriptions in the initial document head for all clients.
+  htmlLimitedBots: /.*/,
   experimental: {
     serverActions: { bodySizeLimit: '4mb' },
   },

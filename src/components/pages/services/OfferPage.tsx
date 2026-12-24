@@ -23,7 +23,7 @@ export function OfferPage({ title, intro, items, steps, related, faqs, message, 
       <section className="bg-slate-950 px-6 pb-16 pt-36 text-white lg:pb-24 lg:pt-44">
         <div className="mx-auto max-w-6xl">
           <p className="font-semibold text-sky-300">Shaibya Solutions · Nagpur</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">{title}</h1>
+          <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">{title}</h1>
           <p className="mb-8 mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{intro}</p>
           <WhatsAppCTA text="Book a free 15-minute call" message={message} className="bg-sky-700" />
         </div>

@@ -25,7 +25,7 @@ export function WhatsAppCTA({
       target="_blank"
       rel="noopener noreferrer"
       onPointerDown={() => triggerHaptic(10)}
-      className={`inline-flex items-center gap-2 rounded-full border border-teal-600 bg-teal-600 px-7 py-3 text-base font-semibold text-white shadow-lg active:scale-95 transition-all duration-75 select-none hover:bg-teal-700 hover:shadow-teal-600/30 hover:-translate-y-1 ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border border-teal-700 bg-teal-700 px-7 py-3 text-base font-semibold text-white shadow-lg active:scale-95 transition-all duration-75 select-none hover:bg-teal-800 hover:shadow-teal-600/30 hover:-translate-y-1 ${className}`}
     >
       <FaWhatsapp className="text-xl" />
       {text}
