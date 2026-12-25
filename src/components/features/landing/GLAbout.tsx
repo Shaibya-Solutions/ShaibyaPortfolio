@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle } from "framer-motion";
+import { useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useInView } from "react-intersection-observer";
+import { SceneBoundary } from "@/components/shared/SceneBoundary";
 import { formations, pieceTone } from "./process-formations";
 import styles from "./GLAbout.module.css";
 
@@ -67,9 +68,6 @@ const stages = [
   },
 ];
 
-const positions = stages.map((_, index) => index / (stages.length - 1));
-const stageBackgrounds = stages.map(({ background }) => background);
-
 function ProcessPreview({ stage, accent }: { stage: number; accent: string }) {
   return (
     <div className={styles.preview} data-process-preview>
@@ -96,16 +94,13 @@ export default function GLAbout() {
   const inner = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [webgl, setWebgl] = useState(false);
-  const reducedMotion = useReducedMotion();
-  const { ref: artwork, inView: showScene } = useInView({ rootMargin: "240px 0px", triggerOnce: true });
+  const { ref: artwork, inView: showScene } = useInView({ rootMargin: "480px 0px", triggerOnce: true });
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
   const leadIn = useMotionValue(0);
   const stageProgress = useTransform(() => {
     const start = leadIn.get();
     return Math.max(0, (scrollYProgress.get() - start) / (1 - start));
   });
-  const easedProgress = useSpring(stageProgress, { stiffness: 175, damping: 30, restDelta: 0.001 });
-  const scrollColor = useTransform(easedProgress, positions, stageBackgrounds);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
@@ -144,7 +139,7 @@ export default function GLAbout() {
   const step = stages[active];
 
   return (
-    <motion.section
+    <section
       id="about"
       ref={section}
       aria-labelledby="process-heading"
@@ -153,8 +148,7 @@ export default function GLAbout() {
       style={{
         "--process-accent": step.accent,
         "--process-background": step.background,
-        backgroundColor: reducedMotion ? undefined : scrollColor,
-      } as MotionStyle}
+      } as React.CSSProperties}
     >
       <div ref={inner} className={styles.inner}>
         <div className={styles.container}>
@@ -167,6 +161,7 @@ export default function GLAbout() {
                 </li>
               ))}
             </ol>
+            <a href="#after-process" className={styles.skip}>Skip to the next section <span aria-hidden="true">↓</span></a>
           </header>
 
           <div className={styles.panel}>
@@ -192,11 +187,15 @@ export default function GLAbout() {
 
             <div ref={artwork} className={styles.art} data-process-art aria-hidden="true">
               <ProcessPreview stage={active} accent={step.accent} />
-              {showScene && webgl && <ProcessScene stage={active} accent={step.accent} />}
+              {showScene && webgl && (
+                <SceneBoundary fallback={null}>
+                  <ProcessScene stage={active} accent={step.accent} />
+                </SceneBoundary>
+              )}
             </div>
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -1,9 +1,10 @@
 .section {
   position: relative;
   isolation: isolate;
-  min-height: calc(100svh + clamp(56rem, 280svh, 200rem));
+  min-height: calc(100svh + clamp(54rem, 180svh, 112rem));
   scroll-margin-top: 5.5rem;
   background-color: var(--process-background, #0a182a);
+  transition: background-color 250ms ease-out;
   color: #f6faff;
 }
 
@@ -71,6 +72,17 @@
 .contact:focus-visible {
   outline: 2px solid #eef6ff;
   outline-offset: 3px;
+}
+
+.skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: #d5dfed;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  font-size: 0.875rem;
 }
 
 .panel {
@@ -315,7 +327,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section { min-height: 0; }
+  .section { min-height: 0; transition: none; }
   .inner { position: static; min-height: 0; }
   .stages, .art { display: none; }
   .panel, .copies {

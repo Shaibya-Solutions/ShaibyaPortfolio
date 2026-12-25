@@ -31,7 +31,7 @@ function poses({ stage, accent }: Selection) {
 function mountScene(host: HTMLDivElement, initial: Selection) {
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
+    renderer = new WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   } catch {
     return;
   }
@@ -47,7 +47,7 @@ function mountScene(host: HTMLDivElement, initial: Selection) {
   rimLight.position.set(4, -1, -3);
   scene.add(keyLight, rimLight);
 
-  const geometry = new RoundedBoxGeometry(1, 1, 1, 2, 0.14);
+  const geometry = new RoundedBoxGeometry(1, 1, 1, 1, 0.14);
   const material = new MeshStandardMaterial({ roughness: 0.3, metalness: 0.28 });
   const tiles = new InstancedMesh(geometry, material, pieceCount);
   tiles.instanceMatrix.setUsage(DynamicDrawUsage);
@@ -74,7 +74,7 @@ function mountScene(host: HTMLDivElement, initial: Selection) {
   let contextLost = false;
   let scheduled = 0;
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
   host.append(renderer.domElement);
 
   function requestFrame() {
@@ -129,6 +129,7 @@ function mountScene(host: HTMLDivElement, initial: Selection) {
   function loseContext() {
     contextLost = true;
     cancelAnimationFrame(scheduled);
+    scheduled = 0;
     delete host.dataset.processWebglReady;
   }
 

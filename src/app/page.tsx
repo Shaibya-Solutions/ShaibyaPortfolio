@@ -74,7 +74,7 @@ export default function HomePage() {
         </div>
       </section>
       <GLAbout />
-      <section className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-16 md:grid-cols-2">
+      <section id="after-process" className="mx-auto grid w-full max-w-6xl scroll-mt-24 gap-8 px-6 py-16 md:grid-cols-2">
         <div><h2 className="text-2xl font-bold">Meet Deepak</h2><p className="mt-3 text-slate-600">See how Deepak thinks about content and production at <a href="https://www.instagram.com/deepoffduty/" className="font-semibold text-sky-800 underline">@deepoffduty</a>.</p></div>
         <div><h2 className="text-2xl font-bold">Choose a starting scope</h2><p className="mt-3 text-slate-600">Ask about monthly content, a gym or CRM rollout, or a website with a clear enquiry workflow.</p></div>
       </section>
