@@ -8,7 +8,7 @@ const queue = [
 
 export default function GymWorkflowExample() {
   return (
-    <section aria-labelledby="gym-workflow-heading" className="mx-auto w-full max-w-7xl px-6 pb-16 lg:px-12 lg:pb-24">
+    <section id="gym-demo" aria-labelledby="gym-workflow-heading" className="mx-auto w-full max-w-7xl scroll-mt-24 px-6 pb-16 lg:px-12 lg:pb-24">
       <div className="grid items-center gap-8 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:p-12">
         <div>
           <p className="text-sm font-semibold text-sky-800">Gym management software</p>

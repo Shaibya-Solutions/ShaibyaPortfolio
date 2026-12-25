@@ -13,16 +13,17 @@ import { SiteHeader } from "@/components/layout/header/site-header";
 import { Footer } from "@/components/ui/footer-section";
 import { generalFaqs } from "@/data/seo/faqs";
 import Link from "next/link";
+import Image from "next/image";
 
 export const revalidate = 60;
 
 export const metadata = metadataFor("/");
 
 const offers = [
-  { title: "Social Media Management", href: "/services/digital-marketing", body: "Plan reels, carousels and stories, then route incoming enquiries to the right person." },
-  { title: "Gym Management Software", href: "/industry/fitness", body: "Keep membership plans, renewals, attendance and dues in one workflow." },
-  { title: "Real Estate CRM & Lead Automation", href: "/industry/real-estate", body: "Assign property enquiries, schedule follow-ups and track site visits." },
-  { title: "Websites & AI Automation", href: "/services/software-solutions", body: "Build a website that feeds your CRM and automate the repetitive work behind it." },
+  { title: "Social Media Management", href: "/services/digital-marketing", art: "social", body: "Plan reels, carousels and stories, then route incoming enquiries to the right person." },
+  { title: "Gym Management Software", href: "/industry/fitness", art: "gym", body: "Keep membership plans, renewals, attendance and dues in one workflow." },
+  { title: "Real Estate CRM & Lead Automation", href: "/industry/real-estate", art: "property", body: "Assign property enquiries, schedule follow-ups and track site visits." },
+  { title: "Websites & AI Automation", href: "/services/software-solutions", art: "automation", body: "Build a website that feeds your CRM and automate the repetitive work behind it." },
 ];
 
 const previews = [
@@ -45,11 +46,31 @@ export default function HomePage() {
         <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">What we can build and run for you</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {offers.map((offer) => (
-            <Link key={offer.href} href={offer.href} className="group rounded-2xl border border-slate-200 p-6 hover:border-sky-700 focus-visible:outline-2 focus-visible:outline-sky-700">
-              <h3 className="text-xl font-bold">{offer.title}</h3>
-              <p className="mt-3 leading-relaxed text-slate-600">{offer.body}</p>
-              <span className="mt-5 inline-block font-semibold text-sky-800 group-hover:underline">Explore service →</span>
-            </Link>
+            <article key={offer.href} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:border-sky-700">
+              <div className="relative isolate aspect-[16/10] overflow-hidden bg-slate-900">
+                <Image src={`/images/service-cards/${offer.art}.webp`} alt="" fill
+                  sizes="(min-width: 1280px) 288px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
+                {offer.art === "gym" && (
+                  <div className="absolute inset-x-5 bottom-0 rounded-t-xl border border-slate-200 bg-white px-3 pb-3 pt-2 text-sm shadow-lg">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 border-b border-slate-200 pb-1.5">
+                      <span className="font-bold text-slate-950">Front desk</span>
+                      <span className="text-xs text-slate-600">Sample data</span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap justify-between gap-x-2"><span>Membership renewal</span><span className="font-semibold text-amber-900">Due today</span></div>
+                    <div className="mt-1 flex flex-wrap justify-between gap-x-2"><span>Trial session</span><span className="font-semibold text-sky-800">Tomorrow</span></div>
+                  </div>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="text-xl font-bold">{offer.title}</h3>
+                <p className="mb-4 mt-3 leading-relaxed text-slate-600">{offer.body}</p>
+                <div className="mt-auto flex flex-wrap gap-x-4">
+                  <Link href={offer.href} aria-label={`Explore ${offer.title}`} className="inline-flex min-h-11 items-center font-semibold text-sky-800 hover:underline focus-visible:outline-2 focus-visible:outline-sky-700">Explore service <span aria-hidden="true" className="ml-1">→</span></Link>
+                  {offer.art === "gym" && <Link href="#gym-demo" className="inline-flex min-h-11 items-center font-semibold text-sky-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-sky-700">Try demo</Link>}
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </section>
