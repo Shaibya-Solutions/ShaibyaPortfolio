@@ -355,7 +355,7 @@ function BrowserFrame({
                     }}>
                         <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#28C840", flexShrink: 0 }} />
                         <span style={{
-                            fontSize: 10, color: T.textMuted,
+                            fontSize: 10, color: "#334155",
                             fontFamily: "var(--font-inter)", letterSpacing: "0.02em",
                             overflow: "hidden", whiteSpace: "nowrap", textOverflow: "ellipsis",
                         }}>
@@ -407,20 +407,20 @@ function BrowserFrame({
                 display: "flex", alignItems: "center",
                 justifyContent: "center", gap: 7, marginTop: 20,
             }}>
-                {projects.map((_, i) => (
+                {projects.map((project, i) => (
                     <button
                         key={i}
+                        type="button"
                         onClick={() => onDotClick(i)}
-                        aria-label={`Jump to project ${i + 1}`}
-                        style={{
-                            width: i === activeIndex ? 24 : 7,
-                            height: 7,
-                            borderRadius: 999,
-                            background: i === activeIndex ? T.accent : T.border,
-                            border: "none", cursor: "pointer", padding: 0,
-                            transition: "all 0.3s ease", flexShrink: 0,
-                        }}
-                    />
+                        aria-label={`Jump to project ${i + 1}: ${project.title}`}
+                        aria-current={i === activeIndex ? "true" : undefined}
+                        className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-sky-700"
+                    >
+                        <span aria-hidden="true" className="h-2 rounded-full motion-safe:transition-[width]" style={{
+                            width: i === activeIndex ? 24 : 8,
+                            background: i === activeIndex ? T.accent : T.textLight,
+                        }} />
+                    </button>
                 ))}
             </div>
         </div>

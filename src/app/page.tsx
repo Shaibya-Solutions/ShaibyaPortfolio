@@ -66,7 +66,7 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold">{offer.title}</h3>
                 <p className="mb-4 mt-3 leading-relaxed text-slate-600">{offer.body}</p>
                 <div className="mt-auto flex flex-wrap gap-x-4">
-                  <Link href={offer.href} aria-label={`Explore ${offer.title}`} className="inline-flex min-h-11 items-center font-semibold text-sky-800 hover:underline focus-visible:outline-2 focus-visible:outline-sky-700">Explore service <span aria-hidden="true" className="ml-1">→</span></Link>
+                  <Link href={offer.href} className="inline-flex min-h-11 items-center font-semibold text-sky-800 hover:underline focus-visible:outline-2 focus-visible:outline-sky-700">Explore service<span className="sr-only">{`: ${offer.title}`}</span><span aria-hidden="true" className="ml-1">→</span></Link>
                   {offer.art === "gym" && <Link href="#gym-demo" className="inline-flex min-h-11 items-center font-semibold text-sky-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-sky-700">Try demo</Link>}
                 </div>
               </div>

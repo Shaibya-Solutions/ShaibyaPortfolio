@@ -1,5 +1,7 @@
 "use client";
 
+import { AdminDialog, BusyLabel } from "./AdminFeedback";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { saveProject } from "@/app/admin/actions";
 import type { Project, ProjectType } from "@/data/projects";
@@ -67,6 +69,7 @@ export default function ProjectEditor({ project, onCancel, onSaved }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving) return;
     const values = new FormData(event.currentTarget);
     const value = (name: string) => String(values.get(name) ?? "").trim();
     const name = value("name");
@@ -109,10 +112,11 @@ export default function ProjectEditor({ project, onCancel, onSaved }: {
   }
 
   return (
+    <AdminDialog title={project ? "Edit project" : "New project"} busy={saving} onClose={onCancel}>
     <form ref={editor} aria-label="Project editor" onSubmit={submit}
       className="scroll-mt-24 rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-6">
       <div className="mb-5 flex items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold !text-white">{project ? "Edit project" : "New project"}</h3>
+        <p className="text-sm text-slate-300">Project details and ImageKit media</p>
         <button type="button" onClick={onCancel} disabled={saving} className={secondary}>Cancel</button>
       </div>
       <fieldset disabled={saving} className="min-w-0 space-y-5">
@@ -208,13 +212,14 @@ export default function ProjectEditor({ project, onCancel, onSaved }: {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-2 text-sm text-slate-200">
             <input name="featured" type="checkbox" defaultChecked={project?.featured} className="size-4 accent-sky-500" />
-            Feature on homepage
+            Mark as featured in the CMS
           </label>
           <button type="submit" className="rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-500">
-            {saving ? "Saving…" : "Save project"}
+            {saving ? <BusyLabel>{coverFile || galleryFiles.length ? "Uploading media and saving…" : "Saving project…"}</BusyLabel> : "Save project"}
           </button>
         </div>
       </fieldset>
     </form>
+    </AdminDialog>
   );
 }

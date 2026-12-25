@@ -36,7 +36,6 @@ export function FeatureCarousel() {
                 <Link
                     key={item.id}
                     href={item.href}
-                    aria-label={`Explore ${item.label} workflows`}
                     className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700"
                 >
                     <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Film, RefreshCw, Search } from "lucide-react";
 import { loadPortfolioMedia } from "@/app/admin/actions";
 import { getProjectMediaPoster, type PortfolioMediaAsset } from "@/lib/imagekit";
+import { AdminSkeleton } from "./AdminFeedback";
 
 export default function ImageKitLibrary({
   onChoose,
@@ -67,7 +68,7 @@ export default function ImageKitLibrary({
           className="grid min-w-10 place-items-center rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-800 disabled:opacity-50"
           onClick={() => { setLoading(true); setRevision((value) => value + 1); }}><RefreshCw size={16} aria-hidden /></button>
       </div>
-      {loading ? <p role="status" className="py-4 text-sm text-slate-400">Loading ImageKit files…</p>
+      {loading ? <AdminSkeleton label="Loading ImageKit files…" media />
         : result?.error ? (
           <div className="flex items-center gap-3 text-sm text-rose-300" role="status">
             {result.error}
