@@ -1,5 +1,5 @@
 "use client";
-import ProjectMedia from "@/components/pages/portfolio/ProjectMedia";
+import Image from "next/image";
 
 import {
     useRef,
@@ -50,7 +50,6 @@ export interface ShowcaseProject {
     link: string;
     image: string;
     alt?: string;
-    gallery?: string[];
     year: string;
     desc: string;
 }
@@ -374,22 +373,17 @@ function BrowserFrame({
                     overflow: "hidden",
                     background: "#ffffff",
                 }}>
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={activeIndex}
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3, ease: "easeInOut" }}
-                            style={{ position: "absolute", inset: 0 }}
+                    {projects.map((project, index) => (
+                        <div
+                            key={project.image}
+                            aria-hidden={index !== activeIndex}
+                            className="absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none"
+                            style={{ opacity: index === activeIndex ? 1 : 0 }}
                         >
-                            {/* Static image wrapper for smooth cross-fades */}
-                            <div style={{ position: "absolute", inset: 0 }}>
-                                <ProjectMedia cover={proj.image} gallery={proj.gallery} title={proj.title} alt={proj.alt}
-                                    sizes="(max-width: 960px) 100vw, 880px" />
-                            </div>
-                        </motion.div>
-                    </AnimatePresence>
+                            <Image src={project.image} alt={project.alt ?? project.title} fill
+                                sizes="(max-width: 960px) 100vw, 880px" className="object-cover object-top" />
+                        </div>
+                    ))}
 
                     {/* Subtle bottom vignette */}
                     <div style={{
@@ -514,7 +508,7 @@ function ProjectGrid({ projects }: { projects: readonly ShowcaseProject[] }) {
                         boxShadow: `0 2px 16px ${T.shadow}`,
                     }}>
                         <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", overflow: "hidden" }}>
-                            <ProjectMedia cover={p.image} gallery={p.gallery} title={p.title} alt={p.alt} sizes="(min-width: 640px) 50vw, 100vw" />
+                            <Image src={p.image} alt={p.alt ?? p.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
                         </div>
                         <div style={{ padding: "18px 18px 20px" }}>
                             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
