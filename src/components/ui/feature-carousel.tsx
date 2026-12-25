@@ -1,20 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
 import {
     Home01Icon,
     Dumbbell01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
-import { getImageUrl } from "@/lib/imagekit";
 
 const FEATURES = [
     {
         id: "real-estate",
         label: "Real Estate",
         icon: Home01Icon,
-        image: getImageUrl("/images/landing/real_estate_vertical.webp"),
+        image: "/images/landing/real_estate_vertical.webp",
+        alt: "Residential tower lit at dusk",
         description: "When agents share an inbox, it’s hard to tell who replied. Give each enquiry an owner, schedule the next follow-up and record the site visit.",
         href: "/industry/real-estate",
     },
@@ -22,87 +22,46 @@ const FEATURES = [
         id: "fitness",
         label: "Fitness & Gyms",
         icon: Dumbbell01Icon,
-        image: getImageUrl("/images/landing/fitness_vertical.webp"),
+        image: "/images/landing/fitness_vertical.webp",
+        alt: "Illustration of a gym training space",
         description: "When trial enquiries sit in DMs and renewals live in a register, follow-ups depend on memory. Give staff one view of trials, dues and renewals.",
         href: "/industry/fitness",
     },
 ];
 
 export function FeatureCarousel() {
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     return (
-        <div className="mx-auto w-full max-w-7xl px-6">
-            <div className="flex flex-col items-stretch gap-6 sm:grid sm:grid-cols-2 lg:pointer-fine:flex lg:pointer-fine:flex-row lg:pointer-fine:gap-8">
-                {FEATURES.map((item, index) => {
-                    const isAnyHovered = hoveredIndex !== null;
-                    const isActive = isAnyHovered ? hoveredIndex === index : false;
-                    const isCollapsed = isAnyHovered ? hoveredIndex !== index : false;
-
-                    return (
-                        <Link
-                            key={item.id}
-                            href={item.href}
-                            aria-label={`Explore ${item.label} workflows`}
-                            data-active={isActive}
-                            data-collapsed={isCollapsed}
-                            onFocus={() => setHoveredIndex(index)}
-                            onBlur={() => setHoveredIndex(null)}
-                            onMouseEnter={() => setHoveredIndex(index)}
-                            onMouseLeave={() => setHoveredIndex(null)}
-                            className="group relative flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-lg shadow-slate-900/5 transition-[flex] duration-650 ease-out lg:pointer-fine:h-[600px] lg:pointer-fine:flex-[2] lg:pointer-fine:flex-row lg:pointer-fine:data-[active=true]:flex-[2.8] lg:pointer-fine:data-[collapsed=true]:flex-[1.2]"
-                        >
-                            {/* Image Container — animated width for desktop slide, height for mobile view */}
-                            <div
-                                className={`relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-slate-100 transition-[width] duration-650 ease-out lg:pointer-fine:aspect-auto lg:pointer-fine:w-0 lg:pointer-fine:group-data-[active=true]:w-1/2 ${index === 1 ? "lg:order-first" : "lg:order-last"}`}
-                            >
-                                <div className="h-full w-full absolute inset-0">
-                                    <img
-                                        src={item.image}
-                                        alt=""
-                                        loading="lazy"
-                                        decoding="async"
-                                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                </div>
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none" />
-                            </div>
-
-                            {/* Content Container — adjusts automatically to fill the remaining width */}
-                            <div
-                                className="relative flex w-full shrink-0 flex-1 flex-col justify-center bg-white p-5 transition-[width] duration-650 ease-out sm:p-6 lg:pointer-fine:flex-none lg:pointer-fine:p-8 lg:pointer-fine:group-data-[active=true]:w-1/2 xl:pointer-fine:p-12"
-                            >
-                                <div className="flex w-full flex-1 flex-col items-start justify-center lg:pointer-fine:group-data-[active=false]:items-center">
-                                    {/* Icon & Label */}
-                                    <div className="mb-4 flex items-center gap-3 lg:pointer-fine:group-data-[active=false]:mb-0 lg:pointer-fine:group-data-[active=false]:flex-col lg:pointer-fine:group-data-[active=false]:text-center">
-                                        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 md:size-14">
-                                            <HugeiconsIcon icon={item.icon} size={28} strokeWidth={2} />
-                                        </div>
-                                        <div className="min-w-0">
-                                            <h3 className="text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl lg:text-3xl" style={{ fontFamily: "var(--font-syne)" }}>
-                                                {item.label}
-                                            </h3>
-                                        </div>
-                                    </div>
-
-                                    {/* Collapsible Info Section: hides description and CTA when card is collapsed on desktop */}
-                                    <div
-                                        className="flex w-full flex-col justify-between overflow-hidden transition-opacity lg:pointer-fine:group-data-[active=false]:h-0 lg:pointer-fine:group-data-[active=false]:opacity-0"
-                                    >
-                                        <p className="mb-4 max-w-md text-sm leading-relaxed text-slate-600 md:text-base">
-                                            {item.description}
-                                        </p>
-
-                                        <div className="inline-flex items-center gap-2 text-sm font-bold text-sky-700 transition-transform group-hover:translate-x-1">
-                                            <span>Explore Solutions</span>
-                                            <span>&rarr;</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </Link>
-                    );
-                })}
-            </div>
+        <div className="grid min-w-0 gap-6 sm:grid-cols-2">
+            {FEATURES.map((item) => (
+                <Link
+                    key={item.id}
+                    href={item.href}
+                    aria-label={`Explore ${item.label} workflows`}
+                    className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700"
+                >
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                        <Image
+                            src={item.image}
+                            alt={item.alt}
+                            fill
+                            sizes="(min-width: 1200px) 540px, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                        />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5 sm:p-7">
+                        <div className="mb-4 flex items-center gap-3">
+                            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-700">
+                                <HugeiconsIcon icon={item.icon} size={26} strokeWidth={2} aria-hidden="true" />
+                            </span>
+                            <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">{item.label}</h3>
+                        </div>
+                        <p className="mb-4 leading-relaxed text-slate-700">{item.description}</p>
+                        <span className="mt-auto font-semibold text-sky-800 group-hover:underline">
+                            Explore solutions <span aria-hidden="true">→</span>
+                        </span>
+                    </div>
+                </Link>
+            ))}
         </div>
     );
 }
