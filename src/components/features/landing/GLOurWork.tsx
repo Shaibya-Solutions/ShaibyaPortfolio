@@ -1,6 +1,5 @@
 "use client";
 import ProjectMedia from "@/components/pages/portfolio/ProjectMedia";
-import type { Project } from "@/data/projects";
 
 import {
     useRef,
@@ -39,95 +38,8 @@ const T = {
     shadow: "rgba(17,24,39,0.08)",
 } as const;
 
-/* ─────────────────────────────────────────────────────────────
-   PROJECTS DATA
-   ───────────────────────────────────────────────────────────── */
-const PROJECTS = [
-    {
-        serial: "01",
-        title: "VIMS Hospital",
-        client: "VIMS Hospital Nagpur",
-        tagline: "Digital presence & SEO growth",
-        tags: ["WEB", "SEO"],
-        stats: [
-            { value: "2.5×", label: "New patients" },
-            { value: "#13", label: "SEO rank at launch" },
-            { value: "99%", label: "Uptime" },
-        ],
-        tech: ["Next.js", "SEO", "Analytics"],
-        link: "/portfolio",
-        image: "/images/screenshots/client-1.webp",
-        year: "2024",
-        desc: "Zero to full digital presence — online booking, 150+ doctor profiles, and an SEO strategy that moved ranking from 50 to 13.",
-    },
-    {
-        serial: "02",
-        title: "Revolution Fitness",
-        client: "Revolution Fitness Nagpur",
-        tagline: "End-to-end gym platform",
-        tags: ["MOBILE", "MARKETING"],
-        stats: [
-            { value: "120→350", label: "Members in 3 months" },
-            { value: "30%", label: "Revenue growth" },
-        ],
-        tech: ["React Native", "Node.js", "Branding"],
-        link: "/portfolio",
-        image: "/images/screenshots/revolution_fitness_desktop.webp",
-        year: "2024",
-        desc: "Full gym management, automated renewals, and a digital brand presence that grew membership 3× in 90 days.",
-    },
-    {
-        serial: "03",
-        title: "CoalTrack AI",
-        client: "Coal Distribution Co.",
-        tagline: "Smart billing automation",
-        tags: ["AI", "AUTOMATION"],
-        stats: [
-            { value: "95%", label: "Faster billing" },
-            { value: "75%", label: "Manpower cut" },
-            { value: "500+", label: "Bills/day" },
-        ],
-        tech: ["Python", "OCR", "FastAPI"],
-        link: "/portfolio",
-        image: "/images/solutions/coal.webp",
-        year: "2024",
-        desc: "Turned a 7-day manual billing process into a 4-hour AI workflow. One photo upload — fully structured data, zero manual entry.",
-    },
-    {
-        serial: "04",
-        title: "MG Infra Properties",
-        client: "MG Infra Nagpur",
-        tagline: "Website + HRMS in 3 days",
-        tags: ["WEB", "SOFTWARE"],
-        stats: [
-            { value: "80%", label: "Tasks faster" },
-            { value: "3 days", label: "Full delivery" },
-        ],
-        tech: ["React", "Node.js", "HRMS"],
-        link: "/portfolio",
-        image: "/images/screenshots/mg_infra_desktop.webp",
-        year: "2024",
-        desc: "Property management suite, lead capture pipeline, and full HRMS — all designed, built, and deployed in 72 hours.",
-    },
-    {
-        serial: "05",
-        title: "GoldHarvest Pro",
-        client: "GoldHarvest FinTech",
-        tagline: "300 → 1200+ customers, digitally",
-        tags: ["AI", "FINTECH"],
-        stats: [
-            { value: "4×", label: "Customer growth" },
-            { value: "1200+", label: "Active users" },
-        ],
-        tech: ["Python", "AI", "FinTech APIs"],
-        link: "/portfolio",
-        image: "/images/screenshots/client-2.webp",
-        year: "2025",
-        desc: "AI-assisted KYC, automated onboarding, and FinTech integrations that grew the customer base from 300 to 1200+ in six months.",
-    },
-] as const;
 
-interface ShowcaseProject {
+export interface ShowcaseProject {
     serial: string;
     title: string;
     client: string;
@@ -137,6 +49,7 @@ interface ShowcaseProject {
     tech: readonly string[];
     link: string;
     image: string;
+    alt?: string;
     gallery?: string[];
     year: string;
     desc: string;
@@ -264,7 +177,7 @@ function InfoCard({
                                 textTransform: "uppercase", color: T.accent,
                                 fontFamily: "var(--font-inter)", marginBottom: 3,
                             }}>
-                                {p.serial} / {p.year}
+                                {p.serial}{p.year ? ` / ${p.year}` : ""}
                             </div>
                             <div style={{
                                 fontSize: "clamp(14px, 1.2vw, 16px)", fontWeight: 800,
@@ -315,7 +228,7 @@ function InfoCard({
                     </div>
 
                     {/* Stats */}
-                    <div style={{
+                    {p.stats.length > 0 && <div style={{
                         display: "flex", gap: 14,
                         paddingTop: 10,
                         borderTop: `1px solid ${T.border}`,
@@ -336,7 +249,7 @@ function InfoCard({
                                 </div>
                             </div>
                         ))}
-                    </div>
+                    </div>}
 
                     {/* Tech + link row */}
                     <div style={{
@@ -472,7 +385,7 @@ function BrowserFrame({
                         >
                             {/* Static image wrapper for smooth cross-fades */}
                             <div style={{ position: "absolute", inset: 0 }}>
-                                <ProjectMedia cover={proj.image} gallery={proj.gallery} title={proj.title}
+                                <ProjectMedia cover={proj.image} gallery={proj.gallery} title={proj.title} alt={proj.alt}
                                     sizes="(max-width: 960px) 100vw, 880px" />
                             </div>
                         </motion.div>
@@ -571,8 +484,7 @@ function SectionHeader() {
                 letterSpacing: "-0.04em", fontWeight: 800,
                 lineHeight: 1.0, margin: 0, color: T.text,
             }}>
-                Problems solved.{" "}
-                <span style={{ color: T.accent }}>Results proven.</span>
+                Software in action
             </h2>
         </div>
     );
@@ -589,8 +501,7 @@ function ProjectGrid({ projects }: { projects: readonly ShowcaseProject[] }) {
                     Our Work
                 </span>
                 <h2 style={{ fontFamily: "var(--font-syne)", fontSize: "clamp(1.6rem, 7vw, 2.2rem)", color: T.text, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, margin: 0 }}>
-                    Problems solved.{" "}
-                    <span style={{ color: T.accent }}>Results proven.</span>
+                    Software in action
                 </h2>
             </div>
 
@@ -603,11 +514,11 @@ function ProjectGrid({ projects }: { projects: readonly ShowcaseProject[] }) {
                         boxShadow: `0 2px 16px ${T.shadow}`,
                     }}>
                         <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", overflow: "hidden" }}>
-                            <ProjectMedia cover={p.image} gallery={p.gallery} title={p.title} sizes="(min-width: 640px) 50vw, 100vw" />
+                            <ProjectMedia cover={p.image} gallery={p.gallery} title={p.title} alt={p.alt} sizes="(min-width: 640px) 50vw, 100vw" />
                         </div>
                         <div style={{ padding: "18px 18px 20px" }}>
                             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                                <span className="shrink-0 whitespace-nowrap" style={{ color: T.accent, fontFamily: "var(--font-inter)", fontSize: 11, fontWeight: 700 }}>{p.serial} / {p.year}</span>
+                                <span className="shrink-0 whitespace-nowrap" style={{ color: T.accent, fontFamily: "var(--font-inter)", fontSize: 11, fontWeight: 700 }}>{p.client}</span>
                                 <div className="flex min-w-0 flex-wrap gap-1 [overflow-wrap:anywhere]">
                                     {p.tags.map(t => (
                                         <span key={t} style={{ background: "rgba(14,165,233,0.07)", border: "1px solid rgba(14,165,233,0.2)", color: T.brand, borderRadius: 999, padding: "2px 7px", fontSize: 9, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "var(--font-inter)" }}>{t}</span>
@@ -616,14 +527,17 @@ function ProjectGrid({ projects }: { projects: readonly ShowcaseProject[] }) {
                             </div>
                             <h3 className="[overflow-wrap:anywhere]" style={{ fontFamily: "var(--font-syne)", fontSize: 19, color: T.text, fontWeight: 700, margin: "0 0 5px" }}>{p.title}</h3>
                             <p className="mb-3 text-sm leading-relaxed [overflow-wrap:anywhere]" style={{ color: T.textMuted }}>{p.desc}</p>
-                            <div className="grid grid-cols-2 gap-3 pt-2.5 [overflow-wrap:anywhere]" style={{ borderTop: `1px solid ${T.border}` }}>
+                            <Link href={p.link} className="inline-flex min-h-11 items-center gap-1 font-semibold text-sky-800 underline underline-offset-4">
+                                {p.link.startsWith("/industry/") ? "Explore gym software" : "Explore software projects"} <ArrowUpRight size={14} aria-hidden="true" />
+                            </Link>
+                            {p.stats.length > 0 && <div className="grid grid-cols-2 gap-3 pt-2.5 [overflow-wrap:anywhere]" style={{ borderTop: `1px solid ${T.border}` }}>
                                 {p.stats.slice(0, 2).map(s => (
                                     <div key={s.label}>
                                         <div style={{ color: T.text, fontFamily: "var(--font-syne)", fontSize: 17, fontWeight: 800 }}>{s.value}</div>
                                         <div style={{ color: T.textLight, fontSize: 10, fontFamily: "var(--font-inter)", marginTop: 2 }}>{s.label}</div>
                                     </div>
                                 ))}
-                            </div>
+                            </div>}
                         </div>
                     </div>
                 ))}
@@ -699,21 +613,8 @@ function DesktopLayout({ projects }: { projects: readonly ShowcaseProject[] }) {
 /* ─────────────────────────────────────────────────────────────
    ROOT EXPORT
    ───────────────────────────────────────────────────────────── */
-export default function GLOurWork({ featured = [] }: { featured?: Project[] }) {
-    const projects: readonly ShowcaseProject[] = featured.length ? featured.map((project, i) => ({
-        serial: String(i + 1).padStart(2, "0"),
-        title: project.name,
-        client: project.client,
-        tagline: project.tagline,
-        tags: project.tags.slice(0, 3),
-        stats: project.stats,
-        tech: project.techStack,
-        link: "/portfolio",
-        image: project.thumbnail,
-        gallery: project.screenshots,
-        year: project.year,
-        desc: project.solution || project.tagline,
-    })) : PROJECTS;
+export default function GLOurWork({ projects }: { projects: readonly ShowcaseProject[] }) {
+    if (!projects.length) return null;
     return (
         <div id="our-work" className="scroll-mt-24 isolate lg:scroll-mt-28">
             <div className="work-project-grid">

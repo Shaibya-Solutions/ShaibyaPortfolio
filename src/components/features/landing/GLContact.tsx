@@ -41,13 +41,12 @@ export default function GLContact() {
             </h2>
 
             <p className="text-lg text-slate-600 leading-relaxed mb-8 max-w-lg">
-              Let&apos;s build something exceptional together. From AI-driven automations
-              to full-stack platforms, we turn ambitious ideas into scalable products.
+              Tell us where enquiries get missed or which task takes your team too long. We’ll use the first call to work out what to look at next.
             </p>
 
             <div className="mb-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <WhatsAppCTA
-                text="Chat on WhatsApp"
+                text="Book a free 15-minute call"
                 message="Hi, I'd like to discuss a project with Shaibya Solutions."
                 className="!justify-center !rounded-xl !border-sky-700 !bg-sky-700 !px-5 !py-4 !text-[15px] !font-semibold !transition-all hover:!bg-sky-800"
               />
@@ -61,18 +60,6 @@ export default function GLContact() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 border-t border-slate-200 pt-6 sm:gap-4">
-              {[
-                { value: "15+", label: "Projects delivered" },
-                { value: "100%", label: "On-time launch" },
-                { value: "24/7", label: "Direct support" },
-              ].map((stat) => (
-                <div key={stat.label} className="border-slate-200 not-first:border-l not-first:pl-2 sm:not-first:pl-4">
-                  <span className="font-mono text-xl font-bold text-slate-900 sm:text-2xl">{stat.value}</span>
-                  <p className="mt-0.5 text-xs leading-tight text-slate-600">{stat.label}</p>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* Right: Modern Smartphone Mockup */}
@@ -88,7 +75,7 @@ export default function GLContact() {
             >
               <Image
                 src={getImageUrl("/images/landing/phones-cta.webp")}
-                alt="Two smartphones showing digital solutions built by Shaibya Solutions"
+                alt="Illustration of two smartphones displaying digital product interfaces"
                 fill
                 sizes="(max-width: 768px) 100vw, 640px"
                 className="object-contain object-center"

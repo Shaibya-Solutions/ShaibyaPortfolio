@@ -114,7 +114,7 @@ export default function GLHero() {
                 className="!rounded-full !px-8 !py-4 !text-[15px] !font-semibold !bg-[#0369a1] !border-[#0369a1] hover:!bg-[#075985] hover:!shadow-[0_4px_20px_rgba(3,105,161,0.3)] !transition-all text-center justify-center"
               />
               <Link
-                href="/portfolio"
+                href="/#our-work"
                 prefetch={false}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/40 transition-all duration-200 text-sm tracking-wide"
               >

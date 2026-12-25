@@ -18,6 +18,7 @@ export default function RealEstatePage() {
     <>
       <JsonLd data={pageGraph(path, { service: { name: title, serviceType: title }, faqs })} />
       <OfferPage
+        art={{ src: "/images/landing/real_estate_vertical.webp", alt: "Architectural illustration of a residential tower at dusk" }}
         title={title}
         intro="Give each property enquiry an owner, a follow-up date and a record of the last conversation. Keep listing details and site visits in the same workflow."
         items={[

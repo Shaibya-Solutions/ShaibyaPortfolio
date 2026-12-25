@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { Footer } from "@/components/ui/footer-section";
 import { WhatsAppCTA } from "@/components/ui/whatsapp-cta";
@@ -8,6 +9,7 @@ import type { VisibleFaq } from "@/lib/seo/schema";
 type OfferPageProps = {
   title: string;
   intro: string;
+  art?: { src: string; alt: string };
   items: readonly string[];
   steps: readonly { title: string; text: string }[];
   related: readonly { href: string; label: string }[];
@@ -16,16 +18,21 @@ type OfferPageProps = {
   children?: React.ReactNode;
 };
 
-export function OfferPage({ title, intro, items, steps, related, faqs, message, children }: OfferPageProps) {
+export function OfferPage({ title, intro, art, items, steps, related, faqs, message, children }: OfferPageProps) {
   return (
     <main className="min-h-screen bg-white text-slate-950">
       <SiteHeader />
       <section className="bg-slate-950 px-6 pb-16 pt-36 text-white lg:pb-24 lg:pt-44">
-        <div className="mx-auto max-w-6xl">
-          <p className="font-semibold text-sky-300">Shaibya Solutions · Nagpur</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">{title}</h1>
-          <p className="mb-8 mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{intro}</p>
-          <WhatsAppCTA text="Book a free 15-minute call" message={message} className="bg-sky-700" />
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className={art ? undefined : "lg:col-span-2"}>
+            <p className="font-semibold text-sky-300">Shaibya Solutions · Nagpur</p>
+            <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">{title}</h1>
+            <p className="mb-8 mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">{intro}</p>
+            <WhatsAppCTA text="Book a free 15-minute call" message={message} className="bg-sky-700" />
+          </div>
+          {art && <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-700">
+            <Image src={art.src} alt={art.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" priority className="object-cover" />
+          </div>}
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-6 py-16">

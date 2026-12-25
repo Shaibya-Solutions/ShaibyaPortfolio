@@ -91,7 +91,7 @@
   min-width: 0;
 }
 
-.copy[aria-hidden="true"] {
+.copy:not([data-process-copy="active"]) {
   visibility: hidden;
 }
 
@@ -315,6 +315,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .section { min-height: 0; }
+  .inner { position: static; min-height: 0; }
+  .stages, .art { display: none; }
+  .panel, .copies {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .copy { grid-area: auto; }
+  .copy:not([data-process-copy="active"]) { visibility: visible; }
+
   .stages li,
   .contact svg {
     transition: none;

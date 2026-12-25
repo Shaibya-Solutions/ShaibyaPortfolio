@@ -13,7 +13,7 @@ const ProcessScene = dynamic(() => import("./ProcessScene"), { ssr: false });
 const stages = [
   {
     title: "Discovery",
-    time: "Week 1",
+    time: "Project kickoff",
     heading: "Understand what matters.",
     body: "In a free 15-minute WhatsApp call, we learn how your business works and where you’re getting stuck.",
     outcomes: ["A map of your current workflow", "High-impact improvements to tackle first", "A clear next step for your project"],
@@ -22,7 +22,7 @@ const stages = [
   },
   {
     title: "Design",
-    time: "Weeks 1–2",
+    time: "Before development",
     heading: "See it before we build it.",
     body: "We turn the plan into wireframes, user flows, and a technical blueprint. You can see how it will work and approve the design before development starts.",
     outcomes: ["Wireframes for the main screens", "Agreed architecture and data structure", "Design sign-off before development"],
@@ -31,7 +31,7 @@ const stages = [
   },
   {
     title: "Build",
-    time: "Weeks 2–4",
+    time: "Development",
     heading: "Build in the open.",
     body: "We deliver working software in focused sprints, show you progress every week, and refine each release with your feedback.",
     outcomes: ["Working software in increments", "Weekly demos and a clear view of progress", "Testing throughout development"],
@@ -40,7 +40,7 @@ const stages = [
   },
   {
     title: "Launch",
-    time: "Weeks 4–5",
+    time: "Go live",
     heading: "Launch with a plan.",
     body: "We run final QA, configure the domain, and roll out your system. Your team gets the documentation, access, and training to run it.",
     outcomes: ["Staged rollout and final checks", "Performance and search readiness", "Documentation and full handover"],
@@ -51,8 +51,8 @@ const stages = [
     title: "Support",
     time: "Post-launch",
     heading: "Keep things running.",
-    body: "Every project includes 30 days of post-launch support. We monitor performance, fix issues, and help your team get comfortable using the system.",
-    outcomes: ["30 days of included support", "Uptime and performance monitoring", "Hands-on team walkthroughs"],
+    body: "We agree the support plan before launch so your team knows where to go for help.",
+    outcomes: ["Agreed support scope", "Issue reporting and follow-up", "Hands-on team walkthroughs"],
     accent: "#d2baff",
     background: "#1b1c37",
   },
@@ -95,6 +95,7 @@ export default function GLAbout() {
   const section = useRef<HTMLElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [webgl, setWebgl] = useState(false);
   const reducedMotion = useReducedMotion();
   const { ref: artwork, inView: showScene } = useInView({ rootMargin: "240px 0px", triggerOnce: true });
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
@@ -105,6 +106,14 @@ export default function GLAbout() {
   });
   const easedProgress = useSpring(stageProgress, { stiffness: 175, damping: 30, restDelta: 0.001 });
   const scrollColor = useTransform(easedProgress, positions, stageBackgrounds);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const sync = () => setWebgl(desktop.matches);
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => desktop.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const content = inner.current;
@@ -166,7 +175,7 @@ export default function GLAbout() {
                 const current = index === active;
                 const inquiry = encodeURIComponent(`Hi Shaibya Solutions, I'd like to discuss the ${stage.title.toLowerCase()} stage of a project.`);
                 return (
-                  <div key={stage.title} className={styles.copy} aria-hidden={!current} data-process-copy={current ? "active" : undefined}>
+                  <div key={stage.title} className={styles.copy} data-process-copy={current ? "active" : undefined}>
                     <p className={styles.timing}>{stage.title} · {stage.time}</p>
                     <h3>{stage.heading}</h3>
                     <p className={styles.description}>{stage.body}</p>
@@ -183,7 +192,7 @@ export default function GLAbout() {
 
             <div ref={artwork} className={styles.art} data-process-art aria-hidden="true">
               <ProcessPreview stage={active} accent={step.accent} />
-              {showScene && !reducedMotion && <ProcessScene stage={active} accent={step.accent} />}
+              {showScene && webgl && <ProcessScene stage={active} accent={step.accent} />}
             </div>
           </div>
         </div>

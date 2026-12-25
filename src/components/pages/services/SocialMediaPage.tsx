@@ -17,6 +17,7 @@ const exampleCalendar = [
 export function SocialMediaPage() {
   return (
     <OfferPage
+      art={{ src: "/images/social/creator-shoot.webp", alt: "Illustrative cafe content shoot with a camera operator and barista" }}
       title="Social media management in Nagpur"
       intro="Give people a reason to enquire and a clear way to reach your team. We plan what to publish, who replies and what you’ll see in the monthly report."
       items={["Monthly content calendar and captions", "Reels, carousels and stories", "Posting and approvals", "DM replies and lead handoff", "Monthly reporting and next steps"]}

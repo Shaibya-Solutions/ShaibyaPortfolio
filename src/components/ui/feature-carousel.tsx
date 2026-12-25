@@ -15,7 +15,7 @@ const FEATURES = [
         label: "Real Estate",
         icon: Home01Icon,
         image: getImageUrl("/images/landing/real_estate_vertical.webp"),
-        description: "Automated lead capture, WhatsApp bots, and SEO-first property portals. Build Nagpur's premium property listing web experiences.",
+        description: "When agents share an inbox, it’s hard to tell who replied. Give each enquiry an owner, schedule the next follow-up and record the site visit.",
         href: "/industry/real-estate",
     },
     {
@@ -23,7 +23,7 @@ const FEATURES = [
         label: "Fitness & Gyms",
         icon: Dumbbell01Icon,
         image: getImageUrl("/images/landing/fitness_vertical.webp"),
-        description: "Membership management, renewals, and multi-branch dashboards. Automate client check-ins and payment reminders seamlessly.",
+        description: "When trial enquiries sit in DMs and renewals live in a register, follow-ups depend on memory. Give staff one view of trials, dues and renewals.",
         href: "/industry/fitness",
     },
 ];
@@ -42,7 +42,7 @@ export function FeatureCarousel() {
                         <Link
                             key={item.id}
                             href={item.href}
-                            aria-label={`Explore ${item.label} case studies`}
+                            aria-label={`Explore ${item.label} workflows`}
                             data-active={isActive}
                             data-collapsed={isCollapsed}
                             onFocus={() => setHoveredIndex(index)}
@@ -58,7 +58,7 @@ export function FeatureCarousel() {
                                 <div className="h-full w-full absolute inset-0">
                                     <img
                                         src={item.image}
-                                        alt={item.label}
+                                        alt=""
                                         loading="lazy"
                                         decoding="async"
                                     className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"

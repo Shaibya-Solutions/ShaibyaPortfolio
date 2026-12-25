@@ -3,10 +3,14 @@ import { pageGraph } from "@/lib/seo/schema";
 import JsonLd from "@/components/seo/JsonLd";
 import GLHero from "@/components/features/landing/GLHero";
 import GLFAQ from "@/components/features/landing/GLFAQ";
+import GLAbout from "@/components/features/landing/GLAbout";
+import GLInstagram from "@/components/features/landing/GLInstagram";
+import GLContact from "@/components/features/landing/GLContact";
+import GLOurWork, { type ShowcaseProject } from "@/components/features/landing/GLOurWork";
 import GymWorkflowExample from "@/components/features/landing/GymWorkflowExample";
+import { FeatureCarousel } from "@/components/ui/feature-carousel";
 import { SiteHeader } from "@/components/layout/header/site-header";
 import { Footer } from "@/components/ui/footer-section";
-import { WhatsAppCTA } from "@/components/ui/whatsapp-cta";
 import { generalFaqs } from "@/data/seo/faqs";
 import Link from "next/link";
 
@@ -20,6 +24,12 @@ const offers = [
   { title: "Real Estate CRM & Lead Automation", href: "/industry/real-estate", body: "Assign property enquiries, schedule follow-ups and track site visits." },
   { title: "Websites & AI Automation", href: "/services/software-solutions", body: "Build a website that feeds your CRM and automate the repetitive work behind it." },
 ];
+
+const previews = [
+  { serial: "01", title: "Gym management", client: "Illustrative fitness dashboard", tagline: "Members, plans and activity", tags: ["Fitness", "Memberships"], link: "/industry/fitness", image: "/images/solutions/fitlife.webp", alt: "Concept for a gym dashboard on a phone, with activity and membership tiles", desc: "Give gym staff a clear view of member activity, plans and renewals." },
+  { serial: "02", title: "Production and dispatch", client: "Illustrative production dashboard", tagline: "From batch to shipment", tags: ["Manufacturing", "Inventory"], link: "/portfolio/solutions", image: "/images/solutions/biscuit-management.webp", alt: "Concept for a manufacturing dashboard with production batches, inventory and dispatch status", desc: "Track which batches are in progress, what is in stock and which orders are ready to dispatch." },
+  { serial: "03", title: "Billing operations", client: "Illustrative billing dashboard", tagline: "From paperwork to billing records", tags: ["Operations", "Billing"], link: "/portfolio/solutions", image: "/images/solutions/coal.webp", alt: "Concept for an industrial billing dashboard with sample figures and payment status", desc: "Bring dispatch records and payment status together so staff can see what needs review." },
+].map((preview) => ({ ...preview, stats: [], tech: [], year: "" })) satisfies ShowcaseProject[];
 
 export default function HomePage() {
 
@@ -49,18 +59,7 @@ export default function HomePage() {
       <section id="industries" className="scroll-mt-24 bg-slate-100 px-6 py-16">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">What changes for your team</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <article className="rounded-2xl bg-white p-6">
-              <h3 className="text-2xl font-bold">Gyms and fitness studios</h3>
-              <p className="mt-3 text-slate-600">When trial enquiries sit in DMs and renewals live in a register, follow-ups depend on memory. Give your front desk one view of trials, dues and upcoming renewals.</p>
-              <Link href="/industry/fitness" className="mt-3 inline-flex min-h-11 items-center font-semibold text-sky-800 underline">Explore the gym workflow</Link>
-            </article>
-            <article className="rounded-2xl bg-white p-6">
-              <h3 className="text-2xl font-bold">Property teams</h3>
-              <p className="mt-3 text-slate-600">When several agents share an inbox, it’s hard to tell who replied. Assign an owner to each lead, schedule the next follow-up and record the site visit.</p>
-              <Link href="/industry/real-estate" className="mt-3 inline-flex min-h-11 items-center font-semibold text-sky-800 underline">Explore the property workflow</Link>
-            </article>
-          </div>
+          <div className="mt-8"><FeatureCarousel /></div>
         </div>
       </section>
 
@@ -74,15 +73,15 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
+      <GLAbout />
       <section className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-16 md:grid-cols-2">
         <div><h2 className="text-2xl font-bold">Meet Deepak</h2><p className="mt-3 text-slate-600">See how Deepak thinks about content and production at <a href="https://www.instagram.com/deepoffduty/" className="font-semibold text-sky-800 underline">@deepoffduty</a>.</p></div>
         <div><h2 className="text-2xl font-bold">Choose a starting scope</h2><p className="mt-3 text-slate-600">Ask about monthly content, a gym or CRM rollout, or a website with a clear enquiry workflow.</p></div>
       </section>
+      <GLOurWork projects={previews} />
       <GLFAQ faqs={generalFaqs} />
-      <section className="bg-slate-100 px-6 py-16 text-center">
-        <h2 className="mb-5 text-3xl font-bold">What should work better in your business?</h2>
-        <WhatsAppCTA text="Book a free 15-minute call" message="Hi Shaibya Solutions, I’d like to book a 15-minute call." />
-      </section>
+      <GLContact />
+      <GLInstagram />
 
       <Footer />
 

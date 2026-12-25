@@ -19,6 +19,7 @@ export default function FitnessPage() {
     <>
       <JsonLd data={pageGraph(path, { service: { name: title, serviceType: title }, faqs })} />
       <OfferPage
+        art={{ src: "/images/solutions/fitlife.webp", alt: "Illustration of a mobile fitness dashboard with workout, class and membership tiles" }}
         title={title}
         intro="See whose plan is expiring, which payments are due and what happened to each trial enquiry. We design the workflow around how your front desk already works."
         items={[
